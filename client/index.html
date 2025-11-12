@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Collaborative Canvas - Real-time Drawing</title>
+    <meta name="description" content="Real-time multi-user collaborative drawing application">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Toolbar -->
+        <div class="toolbar" role="toolbar" aria-label="Drawing tools">
+            <div class="toolbar-section title-section">
+                <h1 class="app-title">Collaborative Canvas</h1>
+                <div id="roomInfo" class="room-info">Room: <span id="roomName">default</span></div>
+            </div>
+            
+            <div class="toolbar-section tools-section">
+                <div class="tool-group">
+                    <label class="section-label">Tools:</label>
+                    <button id="brushBtn" class="tool-btn active" title="Brush Tool (B)" aria-label="Brush tool">
+                        <span class="icon">🖌️</span>
+                        <span class="label">Brush</span>
+                    </button>
+                    <button id="eraserBtn" class="tool-btn" title="Eraser Tool (E)" aria-label="Eraser tool">
+                        <span class="icon">🧽</span>
+                        <span class="label">Eraser</span>
+                    </button>
+                    <button id="rectangleBtn" class="tool-btn" title="Rectangle Tool (R)" aria-label="Rectangle tool">
+                        <span class="icon">◻️</span>
+                        <span class="label">Rectangle</span>
+                    </button>
+                    <button id="circleBtn" class="tool-btn" title="Circle Tool (C)" aria-label="Circle tool">
+                        <span class="icon">⚪</span>
+                        <span class="label">Circle</span>
+                    </button>
+                    <button id="lineBtn" class="tool-btn" title="Line Tool (L)" aria-label="Line tool">
+                        <span class="icon">➖</span>
+                        <span class="label">Line</span>
+                    </button>
+                    <button id="textBtn" class="tool-btn" title="Text Tool (T)" aria-label="Text tool">
+                        <span class="icon">📝</span>
+                        <span class="label">Text</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="toolbar-section color-section">
+                <label for="colorPicker" class="section-label">Color:</label>
+                <div class="color-picker-wrapper">
+                    <input type="color" id="colorPicker" value="#000000" aria-label="Select color">
+                    <div id="colorPreview" class="color-preview" style="background-color: #000000;"></div>
+                </div>
+            </div>
+            
+            <div class="toolbar-section width-section">
+                <label for="strokeWidth" class="section-label">
+                    Width: <span id="widthValue" class="value-display">5</span>px
+                </label>
+                <input type="range" id="strokeWidth" min="1" max="50" value="5" 
+                       aria-label="Stroke width" aria-valuemin="1" aria-valuemax="50" aria-valuenow="5">
+            </div>
+            
+            <div class="toolbar-section actions-section">
+                <button id="undoBtn" class="action-btn" title="Undo (Ctrl+Z)" aria-label="Undo">
+                    <span class="icon">↩️</span>
+                    <span class="label">Undo</span>
+                </button>
+                <button id="redoBtn" class="action-btn" title="Redo (Ctrl+Y)" aria-label="Redo">
+                    <span class="icon">↪️</span>
+                    <span class="label">Redo</span>
+                </button>
+                <button id="clearBtn" class="action-btn danger" title="Clear Canvas (Ctrl+Delete)" aria-label="Clear canvas">
+                    <span class="icon">🗑️</span>
+                    <span class="label">Clear</span>
+                </button>
+                <button id="saveBtn" class="action-btn" title="Save Drawing" aria-label="Save drawing">
+                    <span class="icon">💾</span>
+                    <span class="label">Save</span>
+                </button>
+                <button id="loadBtn" class="action-btn" title="Load Drawing" aria-label="Load drawing">
+                    <span class="icon">📂</span>
+                    <span class="label">Load</span>
+                </button>
+            </div>
+            
+            <div class="toolbar-section status-section">
+                <div id="connectionStatus" class="status disconnected" role="status" aria-live="polite">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Disconnected</span>
+                </div>
+                <div id="performanceMetrics" class="metrics">
+                    <span class="metric" title="Frames per second">FPS: <span id="fpsValue">0</span></span>
+                    <span class="metric" title="Network latency">Ping: <span id="latencyValue">0</span>ms</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main content area -->
+        <div class="main-content">
+            <!-- Canvas area -->
+            <div class="canvas-container" role="main">
+                <canvas id="canvas" aria-label="Collaborative drawing canvas"></canvas>
+                <div id="liveLayers" class="live-layers"></div>
+                <div id="cursors" class="cursors-layer"></div>
+            </div>
+            
+            <!-- User list sidebar -->
+            <aside class="sidebar" role="complementary" aria-label="Connected users">
+                <div class="sidebar-header">
+                    <h3>Connected Users</h3>
+                    <span id="userCount" class="user-count">0</span>
+                </div>
+                <div id="userList" class="user-list">
+                    <!-- Users will be dynamically added here -->
+                </div>
+                <div class="sidebar-footer">
+                    <div id="currentUser" class="current-user-info">
+                        <span class="label">You:</span>
+                        <span id="currentUserName" class="username">Connecting...</span>
+                        <span id="currentUserColor" class="user-color-indicator"></span>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+    
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal" role="dialog" aria-labelledby="modalTitle" aria-hidden="true">
+        <div class="modal-content">
+            <h2 id="modalTitle">Confirm Action</h2>
+            <p id="modalMessage">Are you sure?</p>
+            <div class="modal-actions">
+                <button id="modalConfirm" class="btn btn-primary">Confirm</button>
+                <button id="modalCancel" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Text Input Modal -->
+    <div id="textModal" class="modal" role="dialog" aria-labelledby="textModalTitle" aria-hidden="true">
+        <div class="modal-content">
+            <h2 id="textModalTitle">Enter Text</h2>
+            <input type="text" id="textInput" class="text-input" placeholder="Type your text here..." maxlength="100">
+            <div class="modal-actions">
+                <button id="textConfirm" class="btn btn-primary">Add Text</button>
+                <button id="textCancel" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- File input for loading -->
+    <input type="file" id="fileInput" accept=".json" style="display: none;">
+    
+    <!-- Scripts -->
+    <!-- During local dev with live-server on 5500, load socket.io client from backend on 5000 -->
+    <script src="http://localhost:5000/socket.io/socket.io.js"></script>
+    <script src="canvas.js"></script>
+    <script src="websocket.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

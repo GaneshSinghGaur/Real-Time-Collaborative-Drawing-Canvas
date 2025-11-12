@@ -1,0 +1,31 @@
+{
+  "name": "collaborative-canvas",
+  "version": "1.0.0",
+  "description": "Real-time multi-user collaborative drawing web application",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+  "dev:server": "nodemon --ignore client/** server/server.js",
+  "dev": "nodemon --ignore client/** server/server.js",
+  "dev:full": "concurrently \"nodemon --ignore client/** server/server.js\" \"live-server --port=5500 --no-browser --watch=client --mount=/:./client\"",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "canvas",
+    "collaborative",
+    "drawing",
+    "websocket",
+    "real-time"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.6.1"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "live-server": "^1.2.2",
+    "nodemon": "^3.0.1"
+  }
+}
