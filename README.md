@@ -17,11 +17,13 @@ A real-time multi-user collaborative whiteboard built with Vanilla JavaScript, H
 ## Tech Stack
 
 ### Frontend
+
 - Vanilla JavaScript (no frameworks)
 - HTML5 Canvas API (no drawing libraries)
 - Accessible UI with keyboard shortcuts
 
 ### Backend
+
 - Node.js + Express (static server and health)
 - Socket.io (WebSockets for real-time sync)
 - In-memory state with server-authoritative history, undo/redo stacks
@@ -31,9 +33,11 @@ See `ARCHITECTURE.md` for deeper design details and message flow.
 ## Setup
 
 ### Prerequisites
+
 - Node.js 16+ and npm
 
 ### 1) Install dependencies (from repo root)
+
 ```bash
 npm install
 ```
@@ -41,18 +45,24 @@ npm install
 ### 2) Run locally
 
 Option A — One command (server + client):
+
 ```bash
 npm run dev:full
 ```
+
 This starts:
+
 - Backend server on http://localhost:5000
 - Static dev server for the client on http://127.0.0.1:5500 (serving files from `client/`)
 
 Option B — Run server only, then open client:
+
 ```bash
 npm start
 ```
+
 Then either:
+
 - Use your editor’s “Live Server” to serve `client/` (recommended), or
 - Open `client/index.html` directly in a browser.
 
@@ -85,8 +95,8 @@ Real-Time Collaborative Drawing Canvas/
 2. Open the client in multiple tabs or browsers to simulate multiple users.
 3. Try drawing, changing tools, undo/redo, and observe sync across tabs.
 4. To isolate groups, add a room to the URL: `?room=team-a`.
-	- Example: `http://127.0.0.1:5500/client/index.html?room=team-a`
-	- Users in different rooms won’t see each other’s drawings.
+   - Example: `http://127.0.0.1:5500/client/index.html?room=team-a`
+   - Users in different rooms won’t see each other’s drawings.
 
 ## Keyboard Shortcuts
 
@@ -129,7 +139,7 @@ MIT License
 
 ## Author
 
-Jitendra Kumar Dodwadiya  ·  B.Tech CSE @ IIEST Shibpur
+Ganesh Singh Gaur · Integrated MSc || NIT Rourkela
 
 —
 
